@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SG ひと目で覚える用語ノート</title>
+<style>
+:root{--ink:#24364b;--pink:#f7e4ed;--blue:#e8f4fa;--line:#d9e3eb;--deep:#3d6583}*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#f7f9fc;color:var(--ink);line-height:1.75}
+header{background:linear-gradient(120deg,#fce8f1,#e6f5fa);padding:42px max(24px,calc((100vw - 1050px)/2));}
+header h1{font-size:clamp(27px,4vw,40px);line-height:1.35;margin:8px 0}header p{font-size:17px;max-width:820px}
+main{max-width:1080px;padding:20px 20px 70px;margin:auto}
+.toolbar{background:white;border:1px solid var(--line);padding:18px;border-radius:17px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #183a5120}
+input,button,select{font:inherit}input[type=search]{width:100%;padding:13px;border:2px solid #d8e6ee;border-radius:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{border:1px solid #bdcfde;border-radius:50px;background:white;padding:8px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}button:hover{border-color:var(--deep)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+section{margin-top:28px}section>h2{font-size:25px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 8px #1234 2;color:var(--ink)}
+.card h3{font-size:24px;line-height:1.35;margin:0 0 8px}
+.tag{font-size:12px;color:#375d77;background:#ebf4fa;padding:4px 9px;border-radius:20px}
+.english{font-weight:700;overflow-wrap:anywhere;font-size:15px;color:#436783;margin:8px 0}
+.breakdown{font-size:14px;background:var(--blue);padding:10px;border-radius:9px;margin:9px 0}
+.meaning{font-size:18px;font-weight:700}.tip{background:#fff4e9;padding:10px;border-left:4px solid #edb56d;border-radius:6px;font-size:15px}
+.example{font-size:15px}.compare{border-top:1px dashed #d7e4ea;padding-top:9px;margin-top:12px;font-size:14px}
+.card footer{display:flex;justify-content:flex-end;margin-top:12px}
+.star[aria-pressed=true]{background:#fbe8ac;color:#513d00;border-color:#e7b74c}
+.empty{background:white;border-radius:12px;padding:30px;text-align:center}
+.note{font-size:14px;color:#4b6579}
+a{color:#255e8a}
+@media(max-width:560px){header{padding:30px 20px}.toolbar{position:static}.card{padding:17px}}
+@media print{.toolbar,.card footer{display:none}body{background:white}.card{break-inside:avoid;box-shadow:none}header{padding:20px}}
+</style></head><body>
+<header><div>情報セキュリティマネジメント試験｜暗記用サイト</div>
+<h1>似た用語・英語の略語を<br>ひと目で覚えるノート</h1>
+<p>問題を解く前に「何の略？」「どこが違う？」「どう覚える？」を確認するための用語集です。苦手なカードに★を付けて繰り返し見返せます。</p>
+<a href="../study/">← SG学習トレーナー（演習）へ</a>
+</header>
+<main>
+<div class="toolbar">
+<label for="search"><strong>用語・英語・キーワードで検索</strong></label><input id="search" type="search" placeholder="例：RPA、再発、DNS、管理">
+<div class="filters" id="filters"></div>
+<div class="meta"><span id="count"></span><label><input id="onlyStar" type="checkbox"> ★を付けた項目だけ表示</label></div>
+</div>
+<section><h2 id="heading">全用語</h2><div class="cards" id="cards"></div></section>
+<p class="note">※覚え方は理解を助ける短い言い換えであり、厳密な定義そのものではありません。★はこのブラウザにのみ保存され、別端末には同期されません。</p>
+</main>
+<script>
+const data=[
+["RPA","英語の略語","Robotic Process Automation","Robotic（ロボットによる）＋Process（業務・処理）＋Automation（自動化）","パソコン上の定型作業をソフトウェアで自動化する。","パソコン作業のロボット＝VBAの自動化をアプリ間に広げたイメージ。","Excelのデータを社内システムに繰り返し転記する。","AIは判断や予測、RPAは決められた手順の実行が中心。"],
+["BPO","英語の略語","Business Process Outsourcing","Business（業務）＋Process（工程）＋Outsourcing（外部委託）","企業の業務プロセスを外部の専門企業に委託する。","OはOut（外へ）＝業務を外に出す。","給与計算業務を専門会社に任せる。","RPAは自動化、BPOは外部委託。"],
+["SOA","英語の略語","Service-Oriented Architecture","Service（サービス）＋Oriented（指向）＋Architecture（構造）","独立したサービスを組み合わせてシステムを構築する設計手法。","OはOriented（〜指向）＝サービスを部品として組み合わせる。","顧客管理・決済などのサービスを連携させる。","BPOは委託、SOAはシステム構造。"],
+["ISMS","英語の略語","Information Security Management System","Information Security（情報セキュリティ）＋Management System（管理の仕組み）","組織として情報セキュリティを継続的に管理・改善する仕組み。","MSはManagement System＝管理の仕組み。","情報資産のリスク評価・対策・見直しを続ける。","ISMSは管理の仕組み。ISO/IEC 27001は要求事項を定める規格。"],
+["SOC","英語の略語","Security Operation Center","Security（セキュリティ）＋Operation（運用）＋Center（拠点）","システムのログや通信を監視して攻撃の兆候を検知・分析する組織。","OはOperation＝運用監視。","不審な通信を24時間監視する。","CSIRTはインシデントへの対応調整を担う。"],
+["CSIRT","英語の略語","Computer Security Incident Response Team","Computer Security Incident（セキュリティ事案）＋Response Team（対応チーム）","セキュリティインシデントへの対応を調整・支援するチーム。","IRはIncident Response＝事故対応。","感染時の調査・関係部署との調整・再発防止の支援。","SOCは監視・検知、CSIRTは対応。役割は組織によって重なる。"],
+["DNS","英語の略語","Domain Name System","Domain Name（ドメイン名）＋System（仕組み）","ドメイン名とIPアドレスなどを対応付ける仕組み。","名前から住所（IPアドレス）を調べる。","example.comのIPアドレスを調べる。","フルリゾルバは問い合わせを代行する側。"],
+["FQDN","英語の略語","Fully Qualified Domain Name","Fully（完全に）＋Qualified（指定された）＋Domain Name（ドメイン名）","ホスト名を含めて位置を一意に特定できる完全なドメイン名。","F＝Fully（完全）！","www.example.com. のような完全な表記。","DNSは仕組み、FQDNは名前の表し方。"],
+["VLAN","英語の略語","Virtual Local Area Network","Virtual（仮想）＋LAN（構内ネットワーク）","物理的に同じスイッチでも論理的にネットワークを分割する。","V＝Virtual＝仮想の仕切り。","同じスイッチ上の営業部と経理部を分ける。","VLANは区分け。通信を暗号化する技術ではない。"],
+["IPsec","英語の略語","Internet Protocol Security","IP（インターネットプロトコル）＋Security（安全性）","IP通信を暗号化・認証して保護するためのプロトコル群。","IP＋sec（security）＝IP通信を守る。","拠点間VPNで通信を保護する。","ESPは暗号化が可能。AHは暗号化しない。"],
+["ESP","英語の略語","Encapsulating Security Payload","Encapsulating（包む）＋Security（安全）＋Payload（データ部分）","IPsecで暗号化や完全性保護を行うプロトコル。","ESPは暗号化できる！","拠点間の通信内容を暗号化する。","AHは認証と完全性の保護が中心で暗号化はしない。"],
+["AH","英語の略語","Authentication Header","Authentication（認証）＋Header（ヘッダ）","IPsecで送信元の認証と完全性を保護する仕組み。","A＝Authentication（認証）。","改ざんを検出する。","ESPとは異なり暗号化は行わない。"],
+["MITB","英語の略語","Man-in-the-Browser","Man-in-the（内部に入り込む攻撃者）＋Browser（ブラウザ）","ブラウザ内部で取引内容を改ざんする攻撃。","B＝Browser（ブラウザ内）。","振込先を攻撃者の口座に書き換える。","MITMは通信経路の途中、MITBはブラウザ内部。"],
+["MITM","英語の略語","Man-in-the-Middle","Middle（通信の途中）に攻撃者が割り込む","通信の途中に割り込み、盗聴や改ざんを狙う攻撃。","M＝Middle（途中）。","偽のアクセスポイントで通信を中継する。","MITBはブラウザ内部。"],
+["RTO","英語の略語","Recovery Time Objective","Recovery（復旧）＋Time（時間）＋Objective（目標）","障害から何時間以内に復旧するかという目標。","T＝Time（時間）。","停止後4時間以内に業務再開。","RPOのPはPoint＝どの時点のデータまで戻すか。"],
+["RPO","英語の略語","Recovery Point Objective","Recovery（復旧）＋Point（時点）＋Objective（目標）","復旧時にどの時点までのデータを戻すかという目標。","P＝Point（時点）。","障害前1時間以内のデータまで復元できるようにする。","RTOは復旧までの時間。"],
+["修正","似た日本語","","","検出された不適合そのものを取り除く。","修正は今！＝今ある不具合を直す。","残っていた退職者アカウントを削除する。","是正措置は原因を取り除き再発を防ぐ。"],
+["是正措置","似た日本語","","","不適合の原因を取り除き再発防止を図る。","是正は未来！＝同じことを繰り返さない。","退職者のアカウント削除漏れの原因を調べて手順を改善。","修正は今ある不適合を直すこと。"],
+["予防措置","似た日本語","","","まだ発生していない潜在的な不適合の原因を除去する。","予防は起こる前！","他部署での削除漏れを想定し、事前に管理手順を整える。","是正措置は発生した不適合の再発防止。"],
+["フォールスポジティブ","似た日本語","False Positive","False（誤り）＋Positive（陽性・検知あり）","正常なのに異常ありと判定する誤検知（偽陽性）。","後ろから読む：検知した→でも間違い！","安全なファイルをマルウェアとして隔離。","False Negativeは検知しなかった→でも間違い。"],
+["フォールスネガティブ","似た日本語","False Negative","False（誤り）＋Negative（陰性・検知なし）","異常なのに正常と判定して見逃す（偽陰性）。","後ろから読む：検知しない→でも間違い！","マルウェアを安全なファイルと判断。","False Positiveは過検知。"],
+["インシデント","似た日本語","Incident","","サービスの計画外の中断・品質低下、または顧客に未影響の異常事象。","異常が起きた＝利用者に影響がなくても該当する。","待機中の予備サーバが故障した。","問題はインシデントの原因または潜在的原因。"],
+["問題","似た日本語","Problem","","インシデントを引き起こす原因または潜在的な原因。","インシデント＝起きた現象、問題＝なぜ起きた？","サーバ停止の原因となったプログラム欠陥。","インシデント管理はまず復旧、問題管理は原因調査・再発防止。"],
+["既知の誤り","似た日本語","Known Error","","原因が分析され、把握されている問題。","原因が分かった『問題』。","特定の設定不備で障害が起きると特定された。","インシデントは発生した事象を指す。"],
+["統制活動","似た日本語","","","不正やミスを防ぐため、承認・職務分離などの手続きを実行する。","統制活動＝仕組みを実行。","発注者と検収者を分ける。","モニタリング＝仕組みが機能しているか確認。"],
+["モニタリング","似た日本語","Monitoring","","内部統制が有効に機能しているかを継続的・個別に評価する。","モニタリング＝見守ってチェック。","内部監査部門が業務監査を行う。","統制活動＝承認や職務分離などの実行。"],
+["統制環境","似た日本語","","","経営者の姿勢・倫理観・組織の方針など内部統制の土台。","環境＝会社全体の土台。","経営者が経営方針を全社に示す。","統制活動は具体的な手続きの実行。"],
+["トランザクション署名","似た日本語","Transaction Signing","","振込先など取引内容にひも付いた認証情報を生成して改ざんを防ぐ。","送金内容そのものを確認！","別端末で振込先情報を入力し、取引専用コードを生成。","通常のログイン用ワンタイムパスワードだけでは取引改ざんを防げない。"],
+["オープンリゾルバ","似た日本語","Open Resolver","","不特定多数からのDNS再帰問い合わせを受け付けるリゾルバ。","Open＝誰にでも開いている。","送信元IPを偽装したDNSリフレクション攻撃の踏み台になりうる。","社内向けリゾルバは問い合わせ元を制限する。"],
+["リスク対応","似た日本語","Risk Treatment","","評価したリスクにどう対応するかを決める。","回避・低減・移転（共有）・受容を区別。","保険に加入して金銭的損失を移転する。","リスク評価は大きさを見積もること、対応は対策を選ぶこと。"],
+["変更管理","似た日本語","Change Enablement","","ITサービスの変更によるリスクを評価し、承認・計画・調整する。","変えても大丈夫？を管理。","システムの修正プログラムの適用を承認・調整。","是正措置は不適合の原因除去による再発防止。"],
+["リスクと変更コスト","似た日本語","","","一般に、プロジェクトの進行でリスク・不確実性は低下し、変更コストは増加する。","完成に近づくほど安心↑・変更は大変↑。","完成間近に仕様を変更すると設計・実装・テストの手戻りが増える。","要員数は一般に序盤少なく中盤多く終盤少ない。"]
+];
+const $=s=>document.querySelector(s), filters=["すべて","英語の略語","似た日本語"], key="sg-memory-stars-v1";
+let stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch(e){}
+let category="すべて";
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e}
+function render(){
+const q=$("#search").value.trim().toLocaleLowerCase(),only=$("#onlyStar").checked;
+$("#filters").replaceChildren(...filters.map(name=>{const b=el("button","",name);b.setAttribute("aria-pressed",String(category===name));b.onclick=()=>{category=name;render()};return b}));
+let found=data.filter(a=>(category==="すべて"||a[1]===category)&&(!only||stars.has(a[0]))&&a.join(" ").toLocaleLowerCase().includes(q));
+$("#heading").textContent=category;$("#count").textContent=`${found.length}件表示／全${data.length}件　★${stars.size}件`;
+const cards=$("#cards");cards.replaceChildren();
+if(!found.length){cards.append(el("p","empty","該当する用語がありません。検索語や絞り込みを変更してください。"));return}
+for(const a of found){const card=el("article","card"),t=el("h3","",a[0]);card.append(el("span","tag",a[1]),t);
+if(a[2])card.append(el("div","english",a[2]));if(a[3])card.append(el("div","breakdown",a[3]));
+card.append(el("div","meaning",a[4]),el("p","tip","覚え方： "+a[5]),el("p","example","具体例： "+a[6]),el("p","compare","混同注意： "+a[7]));
+const foot=el("footer"),star=el("button","star",stars.has(a[0])?"★ 復習する":"☆ 復習に追加");star.setAttribute("aria-pressed",String(stars.has(a[0])));star.setAttribute("aria-label",a[0]+"を復習対象にする");star.onclick=()=>{stars.has(a[0])?stars.delete(a[0]):stars.add(a[0]);try{localStorage.setItem(key,JSON.stringify([...stars]))}catch(e){}render()};foot.append(star);card.append(foot);cards.append(card)}
+}
+$("#search").addEventListener("input",render);$("#onlyStar").addEventListener("change",render);render();
+</script></body></html>
