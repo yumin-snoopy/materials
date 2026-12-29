@@ -283,11 +283,34 @@ ORDER BY 人数 DESC;</pre>
 </article>
 <article class="ap-review" id="dev-module"><h3>重点：モジュール結合度・強度（独立性）</h3>
 <p>モジュールはプログラムを機能単位などで分けた部品。良い設計は、1つの部品の変更が他の部品に与える影響を小さくする。</p>
-<div class="dev-examples"><div><b>結合度が低い：望ましい</b><p class="dev-diagram-line"><span class="dev-node">予約処理</span><span>必要な予約IDだけ →</span><span class="dev-node">通知処理</span></p></div><div><b>結合度が高い：変更の影響が大きい</b><p class="dev-diagram-line"><span class="dev-node">予約処理</span><span>共有の内部データ ↔</span><span class="dev-node">通知処理</span></p></div></div>
-<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">結合度（典型的な分類）</th><th scope="col">結び付きの内容</th></tr></thead><tbody><tr><th scope="row">データ結合（低い）</th><td>必要なデータ項目だけ引数で渡す</td></tr><tr><th scope="row">スタンプ結合</th><td>必要なものを含むレコードなどまとまった構造を渡す</td></tr><tr><th scope="row">制御結合</th><td>相手の処理内容を選択する制御情報を渡す</td></tr><tr><th scope="row">外部結合</th><td>外部で定められたデータ形式・通信規約などを共有し依存する</td></tr><tr><th scope="row">共通結合</th><td>共通領域のデータを複数のモジュールが利用</td></tr><tr><th scope="row">内容結合（高い）</th><td>他モジュール内部のデータや処理に直接依存</td></tr></tbody></table></div>
-<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">モジュール強度・結束性</th><th scope="col">典型的な例</th></tr></thead><tbody><tr><th scope="row">機能的結束（高い）</th><td>1つの機能・目的のために必要な処理だけをまとめる</td></tr><tr><th scope="row">情報的結束</th><td>同じデータ構造に対する複数の操作を独立した入口でまとめる</td></tr><tr><th scope="row">連絡的・手順的・時間的など</th><td>共通データ、手順、実施時期などで処理がまとまる</td></tr><tr><th scope="row">論理的結束</th><td>類似の処理をまとめ、制御情報で処理を選ぶ</td></tr><tr><th scope="row">暗合的結束（低い）</th><td>無関係な処理を便宜的に集める</td></tr></tbody></table></div>
+<div class="dev-examples"><div><b>結合度：モジュール同士（外側）のつながり</b><p class="dev-diagram-line"><span class="dev-node">予約処理</span><span>必要な予約IDだけ →</span><span class="dev-node">通知処理</span></p><p>必要な値だけを渡すと、相手の内部を知らなくても利用できる。</p></div><div><b>強度：一つのモジュールの中（内側）のまとまり</b><p class="dev-diagram-line"><span class="dev-node">受講料計算：単価×回数 → 税の計算 → 端数処理</span></p><p>一つの目的のために必要な処理だけがまとまっているほど望ましい。</p></div></div>
+<h4>モジュール結合度（低い → 高い）</h4>
+<p>モジュール間で何を、どうやって渡しているかに注目する。表の上ほど独立性が高い。</p>
+<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">結合度</th><th scope="col">結び付きの内容</th><th scope="col">わかりやすい具体例</th></tr></thead><tbody>
+<tr><th scope="row">データ結合（低い）</th><td>必要なデータ項目だけ引数で渡す</td><td><code>受講料計算(5000, 3)</code>：単価と回数だけを渡す。</td></tr>
+<tr><th scope="row">スタンプ結合</th><td>必要な項目を含むレコードなどまとまった構造を引数で渡す</td><td><code>受講料計算(受講者情報)</code>：単価・回数だけ必要なのに、氏名や住所も入ったレコードごと渡す。</td></tr>
+<tr><th scope="row">制御結合</th><td>相手の処理内容を選択する制御情報を渡す</td><td><code>受講者処理("登録", データ)</code>：登録・更新・削除のどれを実行するか指示する。</td></tr>
+<tr><th scope="row">外部結合</th><td>外部宣言された単一のデータ項目を共有する</td><td>受講料計算と請求書発行が、外部宣言された税率の変数を直接参照する。引数では渡さない。</td></tr>
+<tr><th scope="row">共通結合</th><td>共通領域にあるデータ構造を複数のモジュールが利用する</td><td>受講者登録と請求処理が、共通領域にある受講者レコード（氏名・住所・受講料など）を直接読み書きする。</td></tr>
+<tr><th scope="row">内容結合（高い／内部結合）</th><td>他モジュールの内部データや処理に直接依存する</td><td>請求処理が受講者登録の内部変数を直接書き換えたり、内部処理の途中に飛び込んだりする。</td></tr>
+</tbody></table></div>
+<p class="example"><strong>覚えるコツ：</strong>引数で必要な値だけ（データ）→ レコードごと（スタンプ）→ 処理の指示（制御）→ 外部の単一項目（外部）→ 共通データ構造（共通）→ 相手の内部（内容）。</p>
+<h4>モジュール強度（高い → 低い）</h4>
+<p>一つのモジュールに複数の処理がある場合、なぜ一緒にまとめられているのかに注目する。表の上ほど望ましい。</p>
+<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">強度（凝集度・結束性）</th><th scope="col">結び付きの内容</th><th scope="col">わかりやすい具体例</th></tr></thead><tbody>
+<tr><th scope="row">機能的強度（高い）</th><td>一つの機能を実現するための処理だけを集める</td><td>税込受講料を計算する。単価×回数、税の計算、端数処理は全て一つの計算目的のため。</td></tr>
+<tr><th scope="row">情報的強度</th><td>同じデータ構造を扱う複数の機能を、別々の入口で呼び出せる</td><td>受講者情報の登録・検索・更新・削除を同じモジュールにまとめ、それぞれ <code>登録()</code>、<code>検索()</code> などで呼び出せる。</td></tr>
+<tr><th scope="row">連絡的強度</th><td>複数の処理が同じデータを使い、決まった順番で実行される</td><td>受講者の出席記録を更新し、その更新後の記録を使って出席率を集計する。</td></tr>
+<tr><th scope="row">手順的強度</th><td>異なる処理でも、実行する順番が決まっているのでまとめる</td><td>終了手順として、操作ログを保存してから翌日用の画面を初期化する。共通データが理由ではなく、順番が理由。</td></tr>
+<tr><th scope="row">時間的強度</th><td>実行する時期が同じなのでまとめる（順番は問わない）</td><td>システム起動時に、日時表示の設定・一時フォルダの準備・通知設定の読み込みを行う。相互に依存せず順番は自由。</td></tr>
+<tr><th scope="row">論理的強度</th><td>似た種類の処理をまとめ、引数でどの機能を実行するか選ぶ</td><td><code>出力("印刷")</code>、<code>出力("CSV")</code> のように、同じ入口で出力方法を切り替える。</td></tr>
+<tr><th scope="row">暗合的強度（低い）</th><td>関係のない処理を便宜的にまとめる</td><td>受講料計算・パスワード変更・現在時刻表示を、特に理由なく一つの「その他」モジュールに入れる。</td></tr>
+</tbody></table></div>
+<p class="example"><strong>見分けるコツ：</strong>情報的＝同じデータ構造・別々の入口。連絡的＝同じデータ・決まった順番。手順的＝順番が共通。時間的＝時期が共通。論理的＝似た処理を一つの入口で選択。</p>
 <p class="point"><strong>独立性を高くする＝結合度を低く、強度（結束性）を高く。</strong> 細かな分類や呼び方は資料で違うことがあるので、問題の定義に従う。</p>
 <details class="ap-check"><summary>確認：モジュール間で必要な値だけを引数で渡す方法と、共通域の変数でやりとりする方法は、どちらが結合度が低い？</summary><p>必要な値だけを渡すデータ結合。</p></details>
+<details class="ap-check"><summary>確認：同じ受講者データを扱う登録・検索・更新の機能をそれぞれ別の入口から呼び出す場合は？</summary><p>情報的強度。共通のデータ構造を扱い、機能ごとに独立した入口がある。</p></details>
+<details class="ap-check"><summary>確認：起動時に必要な、互いに関係のない複数の処理をまとめた場合は？</summary><p>時間的強度。共通点は実行する時期であり、順番ではない。</p></details>
 </article>
 <article class="ap-review" id="dev-test"><h3>重点：V字モデル・テストの段階</h3>
 <p>開発工程で決めたことを、対応するテストで確かめる。V字モデルは設計とテストの関係をイメージするためのもの。</p>
