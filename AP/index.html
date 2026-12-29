@@ -274,12 +274,106 @@ ORDER BY 人数 DESC;</pre>
 <details class="ap-check"><summary>確認：注文が受付済み、発送済み、配達済みへ変わる条件を表したい。適切な図は？</summary><p>ステートマシン図（状態遷移図）。</p></details>
 </article>
 <article class="ap-review" id="dev-oo"><h3>オブジェクト指向・クラス図の関係・デザインパターン</h3>
+<h4>1. 今までのプログラムと何が違う？</h4>
+<p>どちらも同じ仕事はできる。手続き型では処理の流れ・手順を中心に考え、オブジェクト指向ではデータと、それを扱う操作を持つ「もの（オブジェクト）」を中心に考える。</p>
+<div class="dev-examples">
+<div><b>手続き型：処理を中心に考える</b><div class="ap-flow"><span class="dev-node">受講者データ</span><span>→</span><span class="dev-node">点数入力処理</span><span>→</span><span class="dev-node">合否判定処理</span></div><p>データを処理に渡して、順番に仕事を行う。</p></div>
+<div><b>オブジェクト指向：受講者という「もの」を中心に考える</b><div class="ap-flow"><div class="dev-node" style="width:min(100%,420px);background:#fff1f5;border-color:#d98ba8"><b>受講者オブジェクト</b><div style="margin:8px 0;padding:8px;border:1px solid #d98ba8;background:white;border-radius:6px">属性（データ）：氏名・受講科目・点数</div><div style="padding:8px;border:1px solid #d98ba8;background:white;border-radius:6px">メソッド（操作）：点数更新・合否判定</div></div></div><p>データとそのデータを扱う操作を一つの単位にまとめる。例えば受講者Aに「合否を判定して」と指示する。</p></div>
+</div>
+<h4>2. クラスとインスタンス：設計図と実体</h4>
+<div class="dev-examples"><div style="text-align:center"><div class="dev-node dev-pink-node" style="width:min(100%,430px)">受講者クラス（設計図）<br>氏名・科目・点数／点数更新・合否判定</div><p><b>↓ この設計図から個別のオブジェクトを生成 ↓</b></p><div class="ap-flow" style="padding:4px;background:transparent"><span class="dev-node">田中さん<br>Excel・80点</span><span class="dev-node">佐藤さん<br>Word・90点</span><span class="dev-node">山田さん<br>Python・75点</span></div><p class="dev-caption">同じクラスから作った3つのインスタンス。それぞれ固有のデータを持つ。</p></div></div>
+<pre class="ap-calc">class Student:
+    def __init__(self, name, course, score):
+        self.name = name
+        self.course = course
+        self.score = score
+
+    def is_pass(self):
+        return self.score &gt;= 70
+
+a = Student("田中", "Excel", 80)
+b = Student("佐藤", "Word", 60)
+
+print(a.is_pass())  # True
+print(b.is_pass())  # False</pre>
+<p><strong>class Student</strong> がクラス。<strong>Student(...)</strong> でインスタンスを生成し、<strong>a、b</strong> でそれぞれを参照する。<strong>self</strong> はメソッドを呼び出したインスタンス自身を表すので、同じメソッドでも a と b では異なる点数を使って判定する。</p>
+<h4>3. VBAでも既にオブジェクトを使っている</h4>
+<pre class="ap-calc">Worksheets("Sheet1").Range("A1").Value = 100
+Worksheets("Sheet1").Range("A1").ClearContents</pre>
+<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">記述</th><th scope="col">意味</th></tr></thead><tbody>
+<tr><th scope="row">Worksheets("Sheet1")</th><td>特定のワークシート（Worksheetオブジェクト）</td></tr>
+<tr><th scope="row">Range("A1")</th><td>A1セルを表すRangeオブジェクトを取得する操作</td></tr>
+<tr><th scope="row">Value</th><td>セルの値を表すプロパティ（データ）</td></tr>
+<tr><th scope="row">ClearContents</th><td>セルの内容を消すメソッド（操作）</td></tr></tbody></table></div>
+<p class="point">自分でクラスを作っていなくても、Excelが用意したオブジェクトを利用している。VBAの「対象.プロパティ」「対象.メソッド」という書き方を思い出すと分かりやすい。</p>
+<h4>4. 試験で覚える用語</h4>
+
 <div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">用語</th><th scope="col">何をする？</th><th scope="col">例</th></tr></thead><tbody><tr><th scope="row">クラス／インスタンス</th><td>設計上の型（ひな形）／その型から生成された具体的なオブジェクト</td><td>受講者クラス／受講者A</td></tr><tr><th scope="row">カプセル化</th><td>データと操作をまとめ、内部の実装を外部から隠す</td><td>予約の更新は決められたメソッド経由</td></tr><tr><th scope="row">継承（Inheritance）</th><td>上位クラスの特徴を下位クラスに引き継ぐ</td><td>利用者 → 受講者・管理者</td></tr><tr><th scope="row">ポリモーフィズム（多態性）</th><td>同じインタフェースでもオブジェクトによって異なる動作をする</td><td>通知する操作でメール・SMSなど動作が異なる</td></tr><tr><th scope="row">オーバーライド</th><td>継承したメソッドの動作を下位クラスで再定義</td><td>派生クラスで通知の処理を変更</td></tr><tr><th scope="row">オーバーロード</th><td>同じ名前で引数などの異なる操作を定義（言語による）</td><td>検索(名前)、検索(ID)</td></tr></tbody></table></div>
+<h4>5. カプセル化・継承・ポリモーフィズムをコードで区別する</h4>
+<p><strong>カプセル化：</strong>データと操作をまとめ、外部には必要な操作だけを公開する。例えば点数を変更するときは専用のメソッドで0〜100の範囲を確認する。</p>
+<pre class="ap-calc">class Student:
+    def __init__(self):
+        self.__score = 0
+
+    def set_score(self, score):
+        if 0 &lt;= score &lt;= 100:
+            self.__score = score
+        else:
+            raise ValueError("点数は0〜100")
+
+    def get_score(self):
+        return self.__score
+
+s = Student()
+s.set_score(80)
+print(s.get_score())  # 80</pre>
+<p>外部の利用者は内部の保存方法を意識せず、set_score / get_score を利用する。Pythonの二重アンダースコアは名前の変換によって意図しない直接アクセスを避ける仕組みで、完全なアクセス禁止ではない。</p>
+<p><strong>継承・オーバーライド・ポリモーフィズム：</strong>次のコードでは三つの用語を一緒に確認できる。</p>
+<pre class="ap-calc">class Notice:
+    def send(self):
+        return "通知する"
+
+class MailNotice(Notice):
+    def send(self):
+        return "メールで通知"
+
+class AppNotice(Notice):
+    def send(self):
+        return "アプリで通知"
+
+for notice in [MailNotice(), AppNotice()]:
+    print(notice.send())
+
+# メールで通知
+# アプリで通知</pre>
+<div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">用語</th><th scope="col">このコードでは？</th></tr></thead><tbody>
+<tr><th scope="row">継承</th><td>MailNotice・AppNotice が親クラス Notice を引き継ぐ。どちらも Notice の一種（is-a）。</td></tr>
+<tr><th scope="row">オーバーライド</th><td>子クラスで親の send メソッドを再定義し、それぞれの通知方法に変える。</td></tr>
+<tr><th scope="row">ポリモーフィズム</th><td>呼び出す側は同じ notice.send() だが、実際のインスタンスによって異なる結果になる。</td></tr></tbody></table></div>
+<p><strong>オーバーロード：</strong>同じ名前のメソッドでも、引数の型や個数を変えて別の処理を定義する。例えばJavaでは次のように書ける。</p>
+<pre class="ap-calc">void search(String name) {
+    // 名前で検索
+}
+
+void search(int id) {
+    // IDで検索
+}
+
+// search("田中") → 名前で検索
+// search(123) → IDで検索</pre>
+<p>PythonやVBAでは、同じクラスにこのような引数の違いだけによるメソッドの多重定義は通常できない。Pythonでは既定引数などで似た使い方ができるが、Javaなどのオーバーロードと同じ仕組みではない。</p>
+<p class="point"><strong>混同注意：</strong>オーバーライドは「親から受け継いだメソッドを子で上書きする」。オーバーロードは「同じ名前で引数が異なるメソッドを使い分ける」。ポリモーフィズムは「同じ指示を出しても、対象に応じた動きになる」という性質。</p>
+<h4>6. UMLクラス図・デザインパターン</h4>
+
 <div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">UMLクラス図の関係</th><th scope="col">記号の目印（概念）</th><th scope="col">意味</th></tr></thead><tbody><tr><th scope="row">関連（Association）</th><td>実線 ───</td><td>オブジェクト同士につながりがある</td></tr><tr><th scope="row">汎化（Generalization）</th><td>白抜き三角 ▷ が上位クラス側</td><td>is-a 関係（受講者は利用者の一種）</td></tr><tr><th scope="row">集約（Aggregation）</th><td>白抜きひし形 ◇ が全体側</td><td>全体と部分の関係</td></tr><tr><th scope="row">コンポジション（Composition）</th><td>黒いひし形 ◆ が全体側</td><td>より強い全体・部分の関係</td></tr><tr><th scope="row">依存（Dependency）</th><td>破線の矢印が依存先へ</td><td>一方の変更が他方に影響し得る</td></tr></tbody></table></div>
 <p>多重度は関連の端で確認する。0..1＝0または1、1＝必ず1、0..*＝0以上、1..*＝1以上。ユースケース図のincludeは必ず組み込まれる振る舞い、extendは条件によって追加される拡張振る舞い。</p>
 <div class="ap-scroll"><table class="ap-table"><thead><tr><th scope="col">設計パターン・考え方</th><th scope="col">役割</th></tr></thead><tbody><tr><th scope="row">MVC（Model View Controller）</th><td>データ・業務ロジック、表示、入力や制御を分ける</td></tr><tr><th scope="row">Singleton</th><td>定めた範囲でインスタンスを1つに制限する設計</td></tr><tr><th scope="row">Observer</th><td>対象の状態変化を登録された相手に通知する設計</td></tr><tr><th scope="row">Factory Method</th><td>生成する具体的なオブジェクトをサブクラスなどで決める設計</td></tr></tbody></table></div>
 <p class="point">継承はis-a、集約・コンポジションはhas-aの典型。デザインパターンはよくある設計上の問題に対する再利用可能な設計の考え方。</p>
 <details class="ap-check"><summary>確認：同じ通知メソッドで、利用者の種類によってメールやアプリ通知が選ばれる性質は？</summary><p>ポリモーフィズム（多態性）。</p></details>
+
+<details class="ap-check"><summary>確認：Studentクラスから田中さんと佐藤さんのデータを生成した。この2つは何と呼ぶ？</summary><p>インスタンス。同じ設計図から作った個別の実体。</p></details>
+<details class="ap-check"><summary>確認：VBAで Range("A1").Value と Range("A1").ClearContents の違いは？</summary><p>Valueはプロパティ、ClearContentsはメソッド。</p></details>
+<details class="ap-check"><summary>確認：親クラスのメソッドを子クラスで再定義するのはオーバーライドとオーバーロードのどちら？</summary><p>オーバーライド。オーバーロードは同じメソッド名で引数の型や個数が異なる処理を定義すること。</p></details>
 </article>
 <article class="ap-review" id="dev-module"><h3>重点：モジュール結合度・強度（独立性）</h3>
 <p>モジュールはプログラムを機能単位などで分けた部品。良い設計は、1つの部品の変更が他の部品に与える影響を小さくする。</p>
